@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>БустМайн | Донат-магазин</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <main class="layout">
+      <header class="topbar card" id="top">
+        <div class="logo-wrap">
+          <div class="logo-badge">БМ</div>
+          <div class="logo-text">
+            <strong><span>Буст</span><span>Майн</span></strong>
+          </div>
+        </div>
+
+        <nav class="nav-pills" aria-label="Основная навигация">
+          <a href="#home" class="nav-pill active">Главная</a>
+          <a href="#contacts" class="nav-pill">Контакты</a>
+          <a href="#skin-hd" class="nav-pill">Скин ХД</a>
+          <a href="#cape-hd" class="nav-pill">Плащ ХД</a>
+        </nav>
+
+        <div class="social-row">
+          <a href="#" class="social-link">Телеграм</a>
+          <a href="#" class="social-link">Ютуб</a>
+          <a href="#" class="social-link">Дискорд</a>
+        </div>
+
+        <button class="copy-btn" id="copyIpBtn" type="button" aria-live="polite">Скопировать айпи</button>
+      </header>
+
+      <section class="hero card section-target" id="home">
+        <div class="hero-main">
+          <h1>Лучший сервер!</h1>
+          <p>Свежие обновления и интересные механики у нас.</p>
+
+          <div class="hero-pills">
+            <div class="hero-pill">
+              <span class="dot"></span>
+              Сейчас играют <strong>200</strong>
+            </div>
+            <div class="hero-pill">
+              <span class="gift">🎁</span>
+              Бонус для новичков <strong>/БОНУС</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-character" aria-hidden="true">
+          <div class="character-head"></div>
+          <div class="character-body"></div>
+          <div class="character-sword"></div>
+        </div>
+      </section>
+
+      <section class="selector-row">
+        <div class="servers card">
+          <h2>Выберите сервер</h2>
+          <p>Чтобы купить товар нужно выбрать режим</p>
+          <div class="server-tabs" id="serverTabs">
+            <button class="server-tab active" data-server="grief" type="button">Гриф</button>
+            <button class="server-tab" data-server="anarchy" type="button">Анархия</button>
+            <button class="server-tab" data-server="survival" type="button">Выживание</button>
+          </div>
+        </div>
+
+        <aside class="telegram card">
+          <div>
+            <h3>Телеграм канал сервера!</h3>
+            <a href="#" class="telegram-btn">Перейти</a>
+          </div>
+          <div class="telegram-plane" aria-hidden="true"></div>
+        </aside>
+      </section>
+
+      <section class="products-grid section-target" id="shop">
+        <div class="list-column card section-target" id="skin-hd">
+          <h3>Привилегии</h3>
+          <div class="product-scroll" id="productList"></div>
+
+          <h3 class="cases-title">Кейсы</h3>
+          <div class="case-list" id="caseList"></div>
+        </div>
+
+        <aside class="info-column card section-target" id="cape-hd">
+          <h3>Информация</h3>
+          <div class="selected-product" id="selectedProduct"></div>
+
+          <div class="term-tabs" id="termTabs">
+            <button class="term-tab active" data-days="30" type="button">30 дней</button>
+            <button class="term-tab" data-days="60" type="button">60 дней</button>
+            <button class="term-tab" data-days="90" type="button">90 дней</button>
+          </div>
+
+          <div class="description-box" id="descriptionBox"></div>
+
+          <div class="summary-title">К сумме</div>
+          <div class="summary-row">
+            <div class="sum-box" id="sumBox">100₽</div>
+            <button class="pay-btn" id="payBtn" type="button">Оплатить</button>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer card section-target" id="contacts">
+        <div class="footer-brand">
+          <div class="logo-badge">БМ</div>
+          <p>Проект БустМайн никак не относится к студии Моджанг</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <a href="#">Главная</a>
+          <a href="#">Описание привилегий</a>
+          <a href="#">Правила</a>
+          <a href="#">Группа ВК</a>
+          <a href="#">Скин ХД</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Документы</h4>
+          <a href="#">Договор-оферта</a>
+          <a href="#">Оферта рекуррентных платежей</a>
+          <a href="#">Политика обработки персональных данных</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Решение вопросов</h4>
+          <a href="#">Контакты</a>
+          <a href="#">Тех.поддержка</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="modal" id="purchaseModal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Закрыть">×</button>
+        <h3>Покупка товара</h3>
+
+        <div class="modal-product" id="modalProduct"></div>
+
+        <div class="modal-term">
+          <span>Срок действия доната</span>
+          <strong id="modalTerm">30 дней</strong>
+        </div>
+
+        <form class="modal-form">
+          <label>
+            <span>Никнейм</span>
+            <input type="text" placeholder="Введите никнейм" autocomplete="username" />
+          </label>
+          <label>
+            <span>Электронная почта</span>
+            <input type="email" placeholder="Введите вашу почту" autocomplete="email" />
+          </label>
+          <label>
+            <span>Промокод</span>
+            <input type="text" placeholder="Необязательно" autocomplete="off" />
+          </label>
+        </form>
+
+        <p class="legal">
+          Совершая оплату вы принимаете
+          <a href="#">Соглашение</a> и <a href="#">Политику конфиденциальности</a>
+        </p>
+
+        <button class="pay-btn wide" type="button">Оплатить</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
